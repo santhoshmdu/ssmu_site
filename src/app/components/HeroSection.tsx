@@ -11,24 +11,71 @@ export function HeroSection() {
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
-          backgroundImage: `url('/hero_bg.png')`,
+          backgroundImage: `url('/hero_home.webp')`,
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-r from-[#0F1C24]/95 via-[#1E6FA9]/80 to-[#0F1C24]/50"></div>
       </div>
-
-      {/* Animated ECG Line */}
-      <svg className="absolute top-1/2 left-0 w-full h-32 opacity-20" viewBox="0 0 1200 100">
-        <motion.path
-          d="M 0 50 L 200 50 L 220 30 L 240 70 L 260 20 L 280 50 L 1200 50"
-          stroke="#D33A2D"
-          strokeWidth="2"
-          fill="none"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2, repeat: Infinity }}
-        />
-      </svg>
+      {/* Pulse Animation from User Reference */}
+      <style>{`
+        .pulse-container {
+          height: 35vh;
+          width: 100%;
+          overflow: hidden;
+          position: absolute;
+          top: 60%; 
+          left: 0; 
+          right: 0;
+          transform: translateY(-50%);
+          margin: auto;
+          opacity: 0.6;
+          pointer-events: none;
+          z-index: 1;
+        }
+        @media (min-width: 768px) {
+          .pulse-container {
+            height: 40vh;
+          }
+        }
+        .pulse-gfx {
+          width: 100%;
+          height: 100%;
+          position: absolute;
+          animation: 2s pulse infinite linear;
+        }
+        .pulse-line {
+          background: rgba(30, 111, 169, 0.4);
+          position: absolute;
+          z-index: -1;
+          left: 0; right: 0; bottom: 0; top: 16%; 
+          margin: auto;
+          height: 2px;
+        }
+        @keyframes pulse {
+          0%   { clip-path: inset(0 100% 0 0); }
+          10%  { clip-path: inset(0 66.66% 0 0); }
+          38%  { clip-path: inset(0 33.33% 0 0); }
+          48%  { clip-path: inset(0 0 0 0); }
+          52%  { clip-path: inset(0 0 0 0); }
+          62%  { clip-path: inset(0 0 0 33.33%); }
+          90%  { clip-path: inset(0 0 0 66.66%); }
+          100% { clip-path: inset(0 0 0 100%); }
+        }
+      `}</style>
+      <div className="pulse-container">
+        <div className="pulse-line"></div>
+        <div className="pulse-gfx">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" className="w-full h-full" preserveAspectRatio="none">
+            <polyline
+              fill="none"
+              strokeWidth="4"
+              stroke="#D33A2D"
+              vectorEffect="non-scaling-stroke"
+              points="0,58.7 2.4,58.7 70.8,58.7 76.1,46.2 81.1,58.7 89.9,58.7 93.8,66.5 102.8,22.7 110.6,78.7 115.3,58.7 126.4,58.7 134.4,54.7 142.4,58.7 197.8,58.7 200,58.7"
+            />
+          </svg>
+        </div>
+      </div>
 
       {/* Content */}
       <div className="relative z-10 h-full flex items-center">
@@ -74,12 +121,6 @@ export function HeroSection() {
                     <Calendar className="w-5 h-5" />
                     Book Care Now
                   </span>
-                  <motion.div
-                    className="absolute inset-0 bg-white/20"
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: [0, 2, 2], opacity: [1, 0.5, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                  />
                 </Button>
               </motion.div>
 

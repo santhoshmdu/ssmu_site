@@ -1,5 +1,5 @@
 import { motion } from "motion/react";
-import { Calendar, ClipboardCheck, UserCheck, Activity } from "lucide-react";
+import { Calendar, ClipboardCheck, UserCheck, Activity, ArrowRight } from "lucide-react";
 
 export function HowItWorks() {
   const steps = [
@@ -83,14 +83,13 @@ export function HowItWorks() {
 
                 {/* Arrow & Connecting Line for desktop */}
                 {index < steps.length - 1 && (
-                  <div className="hidden md:flex absolute top-1/2 -right-8 w-8 transform -translate-y-1/2 z-20 items-center justify-center">
-                    <div className="absolute w-full h-0.5 bg-gradient-to-r from-[#1E6FA9]/30 to-[#1E6FA9]/30" />
+                  <div className="hidden md:flex absolute top-1/2 -right-6 w-12 transform -translate-y-1/2 z-20 items-center justify-center">
                     <motion.div
                       animate={{ x: [0, 4, 0] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
-                      className="text-[#1E6FA9] z-10 bg-[#F7F9FB] rounded-full px-1"
+                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                      className="text-[#D33A2D] drop-shadow-sm"
                     >
-                      →
+                      <ArrowRight className="w-8 h-8" strokeWidth={3} />
                     </motion.div>
                   </div>
                 )}
