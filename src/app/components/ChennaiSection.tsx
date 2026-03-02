@@ -1,9 +1,11 @@
 import { motion } from "motion/react";
 import { MapPin } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export function ChennaiSection() {
+  const { t } = useLanguage();
   const localities = [
-    "Adyar", "T Nagar", "Anna Nagar", "Velachery", "Tambaram", 
+    "Adyar", "T Nagar", "Anna Nagar", "Velachery", "Tambaram",
     "OMR", "Porur", "Vadapalani", "Mylapore", "Besant Nagar",
     "Thiruvanmiyur", "Sholinganallur", "Guindy", "Nungambakkam", "Egmore"
   ];
@@ -28,12 +30,12 @@ export function ChennaiSection() {
           <div className="flex items-center justify-center gap-3 mb-4">
             <MapPin className="w-8 h-8 text-[#D33A2D]" />
             <h2 className="text-4xl md:text-5xl font-bold text-[#0F1C24]" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Proudly Serving Chennai
+              {t('chennai.title')}
             </h2>
           </div>
-          
+
           <p className="text-lg text-gray-600 max-w-2xl mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Premium home healthcare across all major localities in Chennai
+            {t('chennai.subtitle')}
           </p>
         </motion.div>
 
@@ -84,10 +86,10 @@ export function ChennaiSection() {
           className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12"
         >
           {[
-            { number: "15+", label: "Localities Covered" },
-            { number: "500+", label: "Families Served" },
-            { number: "24/7", label: "Support Available" },
-            { number: "100%", label: "Verified Staff" }
+            { number: "15+", label: t('chennai.stat1') },
+            { number: "500+", label: t('chennai.stat2') },
+            { number: "24/7", label: t('chennai.stat3') },
+            { number: "100%", label: t('chennai.stat4') }
           ].map((stat, index) => (
             <div key={index} className="text-center">
               <div className="text-4xl md:text-5xl font-bold text-[#1E6FA9] mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>

@@ -5,40 +5,42 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "./ui/accordion";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export function FAQSection() {
+  const { t } = useLanguage();
   const faqs = [
     {
-      question: "What areas in Chennai do you serve?",
-      answer: "We provide home healthcare services across all major localities in Chennai including Adyar, T Nagar, Anna Nagar, Velachery, Tambaram, OMR, Porur, and many more. Contact us to check if we serve your specific area."
+      question: "faq.q1",
+      answer: "faq.a1"
     },
     {
-      question: "Are your caregivers certified and verified?",
-      answer: "Yes, absolutely. All our healthcare professionals are fully certified, background-verified, and have extensive experience in their respective fields. We maintain the highest standards of professional excellence."
+      question: "faq.q2",
+      answer: "faq.a2"
     },
     {
-      question: "How quickly can you arrange for care services?",
-      answer: "For regular care services, we can typically arrange a caregiver within 24-48 hours. For emergency situations, we have 24/7 support and can arrange immediate assistance based on availability."
+      question: "faq.q3",
+      answer: "faq.a3"
     },
     {
-      question: "What is included in your home nursing service?",
-      answer: "Our home nursing services include medication management, vital signs monitoring, wound care, injections, catheter care, IV therapy, and coordination with your doctors. Each care plan is customized to your specific needs."
+      question: "faq.q4",
+      answer: "faq.a4"
     },
     {
-      question: "Can family members track the care being provided?",
-      answer: "Yes! Through our care tracking platform, family members receive regular updates, can view visit schedules, monitor health vitals, and communicate directly with the care team."
+      question: "faq.q5",
+      answer: "faq.a5"
     },
     {
-      question: "What are your pricing and payment options?",
-      answer: "Our pricing varies based on the type of service, duration, and specific care requirements. We offer transparent pricing with no hidden costs. Payment can be made through multiple options including online transfer, cards, and UPI. Contact us for a detailed quote."
+      question: "faq.q6",
+      answer: "faq.a6"
     },
     {
-      question: "Do you provide equipment for ICU setup at home?",
-      answer: "Yes, we provide all necessary medical equipment for home ICU setup including ventilators, monitors, oxygen concentrators, and other critical care equipment along with 24/7 trained staff."
+      question: "faq.q7",
+      answer: "faq.a7"
     },
     {
-      question: "How do I book a service?",
-      answer: "You can book through our website using the booking wizard, call our 24/7 support line, or request a callback. Our care advisors will guide you through the process and answer all your questions."
+      question: "faq.q8",
+      answer: "faq.a8"
     }
   ];
 
@@ -53,10 +55,10 @@ export function FAQSection() {
           className="text-center mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-[#0F1C24] mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Frequently Asked Questions
+            {t('faq.title')}
           </h2>
           <p className="text-lg text-gray-600" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Everything you need to know about our services
+            {t('faq.subtitle')}
           </p>
         </motion.div>
 
@@ -69,18 +71,18 @@ export function FAQSection() {
         >
           <Accordion type="single" collapsible className="space-y-4">
             {faqs.map((faq, index) => (
-              <AccordionItem 
-                key={index} 
+              <AccordionItem
+                key={index}
                 value={`item-${index}`}
                 className="bg-[#F7F9FB] rounded-xl border border-[#1E6FA9]/10 px-6 data-[state=open]:border-[#1E6FA9]/30 transition-all duration-300"
               >
                 <AccordionTrigger className="text-left hover:no-underline py-6">
                   <span className="font-semibold text-[#0F1C24]" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                    {faq.question}
+                    {t(faq.question)}
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="text-gray-700 pb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
-                  {faq.answer}
+                  {t(faq.answer)}
                 </AccordionContent>
               </AccordionItem>
             ))}

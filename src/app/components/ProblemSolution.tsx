@@ -1,8 +1,10 @@
 import { motion } from "motion/react";
 import { X, Check, ArrowDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export function ProblemSolution() {
+  const { t } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -24,17 +26,17 @@ export function ProblemSolution() {
   }, []);
 
   const problems = [
-    "Travel stress for elderly and post-surgery patients",
-    "Long waiting hours in crowded facilities",
-    "High medical expenses and hidden costs",
-    "Lack of personalized, one-on-one care"
+    "ps.prob1",
+    "ps.prob2",
+    "ps.prob3",
+    "ps.prob4"
   ];
 
   const solutions = [
-    "Care delivered in the comfort of your home",
-    "Scheduled appointments with zero waiting",
-    "Transparent pricing with no surprises",
-    "Dedicated caregiver focused on you alone"
+    "ps.sol1",
+    "ps.sol2",
+    "ps.sol3",
+    "ps.sol4"
   ];
 
   return (
@@ -60,7 +62,7 @@ export function ProblemSolution() {
             className="bg-white/10 backdrop-blur-xl rounded-3xl p-8 md:p-12 border border-white/20 mb-8"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 text-center" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Hospital Visits Aren't Always the Best Option.
+              {t('ps.title')}
             </h2>
 
             <div className="grid md:grid-cols-2 gap-4">
@@ -76,7 +78,7 @@ export function ProblemSolution() {
                     <X className="w-4 h-4 text-red-400" />
                   </div>
                   <p className="text-white/90" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    {problem}
+                    {t(problem)}
                   </p>
                 </motion.div>
               ))}
@@ -91,7 +93,7 @@ export function ProblemSolution() {
             className="flex flex-col items-center justify-center mb-8 gap-4"
           >
             <div className="bg-[#C6863B] text-white px-6 py-2 rounded-full text-base font-semibold shadow-md inline-block text-center" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              With SSMU, Care Comes Home
+              {t('ps.transition')}
             </div>
             <motion.div
               animate={{ y: [0, 8, 0] }}
@@ -110,7 +112,7 @@ export function ProblemSolution() {
             className="bg-gradient-to-br from-[#1E6FA9]/90 to-[#1E6FA9]/70 backdrop-blur-xl rounded-3xl p-8 md:p-12 border border-white/20 shadow-2xl"
           >
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 text-center" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              The SSMU Difference
+              {t('ps.difference')}
             </h2>
 
             <div className="grid md:grid-cols-2 gap-4">
@@ -126,7 +128,7 @@ export function ProblemSolution() {
                     <Check className="w-4 h-4 text-green-300" />
                   </div>
                   <p className="text-white" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    {solution}
+                    {t(solution)}
                   </p>
                 </motion.div>
               ))}

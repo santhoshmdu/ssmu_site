@@ -1,10 +1,13 @@
 import { motion } from "motion/react";
 import { Phone, Calendar } from "lucide-react";
 import { Button } from "./ui/button";
+import { useLanguage } from "../contexts/LanguageContext";
 
 import ssmuLogo from "../../ssmu.png";
 
 export function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <div className="relative h-screen overflow-hidden">
       {/* Background Image with Overlay */}
@@ -100,12 +103,12 @@ export function HeroSection() {
               />
             </motion.div>
 
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Care That Feels Like Family.
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 whitespace-pre-line" style={{ fontFamily: 'Poppins, sans-serif' }}>
+              {t('hero.title')}
             </h1>
 
             <p className="text-xl md:text-2xl text-white/90 mb-10" style={{ fontFamily: 'Inter, sans-serif' }}>
-              Premium, Verified Home Healthcare Across Chennai.
+              {t('hero.subtitle')}
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 mb-12">
@@ -119,7 +122,7 @@ export function HeroSection() {
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     <Calendar className="w-5 h-5" />
-                    Book Care Now
+                    {t('hero.book_now')}
                   </span>
                 </Button>
               </motion.div>
@@ -134,7 +137,7 @@ export function HeroSection() {
                   className="bg-white/10 backdrop-blur-md border-white/30 text-white hover:bg-white/20 px-8 py-6 text-lg"
                 >
                   <Phone className="w-5 h-5 mr-2" />
-                  Speak to Care Advisor
+                  {t('hero.speak_advisor')}
                 </Button>
               </motion.div>
             </div>
@@ -149,15 +152,15 @@ export function HeroSection() {
             >
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-[#C6863B] rounded-full"></div>
-                <span>500+ Families Served</span>
+                <span>{t('hero.families_served')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-[#C6863B] rounded-full"></div>
-                <span>24/7 Support</span>
+                <span>{t('hero.support')}</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 bg-[#C6863B] rounded-full"></div>
-                <span>Certified Professionals</span>
+                <span>{t('hero.certified')}</span>
               </div>
             </motion.div>
           </motion.div>

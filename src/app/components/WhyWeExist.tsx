@@ -1,8 +1,10 @@
 import { motion } from "motion/react";
 import { Heart, Award, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export function WhyWeExist() {
+  const { t } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -26,18 +28,18 @@ export function WhyWeExist() {
   const pillars = [
     {
       icon: Heart,
-      title: "Compassion First",
-      description: "Every care plan is built with empathy and understanding"
+      title: "why.pillar1.title",
+      description: "why.pillar1.desc"
     },
     {
       icon: Award,
-      title: "Clinical Excellence",
-      description: "Hospital-quality care delivered by certified professionals"
+      title: "why.pillar2.title",
+      description: "why.pillar2.desc"
     },
     {
       icon: Users,
-      title: "Dedicated Chennai Team",
-      description: "Local experts who understand your community and culture"
+      title: "why.pillar3.title",
+      description: "why.pillar3.desc"
     }
   ];
 
@@ -60,7 +62,7 @@ export function WhyWeExist() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1E6FA9]/30 to-transparent"></div>
             </div>
-            
+
             {/* Floating accent */}
             <motion.div
               className="absolute -bottom-6 -right-6 w-32 h-32 bg-[#C6863B] rounded-full opacity-20 blur-3xl"
@@ -76,11 +78,11 @@ export function WhyWeExist() {
             transition={{ duration: 0.8, delay: 0.2 }}
           >
             <h2 className="text-4xl md:text-5xl font-bold text-[#0F1C24] mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Why We Exist
+              {t('why.title')}
             </h2>
-            
+
             <p className="text-lg text-gray-700 mb-10 leading-relaxed" style={{ fontFamily: 'Inter, sans-serif' }}>
-              We believe recovery should happen with dignity and comfort. SSMU brings hospital-quality care into your home — delivered with compassion and professionalism.
+              {t('why.subtitle')}
             </p>
 
             <div className="space-y-6">
@@ -97,10 +99,10 @@ export function WhyWeExist() {
                   </div>
                   <div>
                     <h3 className="text-xl font-semibold text-[#0F1C24] mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                      {pillar.title}
+                      {t(pillar.title)}
                     </h3>
                     <p className="text-gray-600" style={{ fontFamily: 'Inter, sans-serif' }}>
-                      {pillar.description}
+                      {t(pillar.description)}
                     </p>
                   </div>
                 </motion.div>

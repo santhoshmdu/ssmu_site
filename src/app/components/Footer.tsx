@@ -1,8 +1,10 @@
 import { Heart, Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 
 import ssmuLogo from "../../ssmu.png";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="bg-gradient-to-b from-[#0F1C24] to-[#0A1319]">
       {/* Main Footer */}
@@ -18,7 +20,7 @@ export function Footer() {
               />
             </div>
             <p className="text-[#9DA3A6] mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
-              Compassion Delivered.
+              {t('footer.compassion')}
             </p>
             <div className="flex gap-4">
               <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-all duration-300">
@@ -36,37 +38,37 @@ export function Footer() {
           {/* Quick Links */}
           <div>
             <h3 className="text-white text-lg font-semibold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Services
+              {t('services.title')}
             </h3>
             <ul className="space-y-3" style={{ fontFamily: 'Inter, sans-serif' }}>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  Elderly Care
+                  {t('services.s1.title')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  Home Nursing
+                  {t('services.s2.title')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  Post-Surgery Care
+                  {t('services.s3.title')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  Baby Care
+                  {t('services.s4.title')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  Physiotherapy
+                  {t('services.s5.title')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  ICU at Home
+                  {t('services.s6.title')}
                 </a>
               </li>
             </ul>
@@ -75,37 +77,37 @@ export function Footer() {
           {/* Company */}
           <div>
             <h3 className="text-white text-lg font-semibold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Company
+              {t('footer.company')}
             </h3>
             <ul className="space-y-3" style={{ fontFamily: 'Inter, sans-serif' }}>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  About Us
+                  {t('footer.about')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  Our Team
+                  {t('footer.team')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  Careers
+                  {t('footer.careers')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  Blog
+                  {t('footer.blog')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  Privacy Policy
+                  {t('footer.privacy')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-[#9DA3A6] hover:text-white transition-colors duration-300">
-                  Terms of Service
+                  {t('footer.terms')}
                 </a>
               </li>
             </ul>
@@ -114,7 +116,7 @@ export function Footer() {
           {/* Emergency Contact */}
           <div>
             <h3 className="text-white text-lg font-semibold mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Emergency Contact
+              {t('footer.emergency')}
             </h3>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
@@ -123,7 +125,7 @@ export function Footer() {
                   <p className="text-white font-semibold" style={{ fontFamily: 'Inter, sans-serif' }}>
                     +91 98765 43210
                   </p>
-                  <p className="text-[#9DA3A6] text-sm">24/7 Available</p>
+                  <p className="text-[#9DA3A6] text-sm">{t('contact.support')}</p>
                 </div>
               </div>
 
@@ -140,7 +142,7 @@ export function Footer() {
                 <MapPin className="w-5 h-5 text-[#1E6FA9] mt-1 flex-shrink-0" />
                 <div>
                   <p className="text-white" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    Anna Nagar, Chennai
+                    {t('contact.address')}
                   </p>
                 </div>
               </div>
@@ -154,10 +156,10 @@ export function Footer() {
         <div className="container mx-auto px-6 md:px-12 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-[#9DA3A6] text-sm" style={{ fontFamily: 'Inter, sans-serif' }}>
-              © {new Date().getFullYear()} SSMU Home Care. All rights reserved.
+              © {new Date().getFullYear()} {t('footer.rights')}
             </p>
             <p className="text-[#9DA3A6] text-sm flex items-center gap-2" style={{ fontFamily: 'Inter, sans-serif' }}>
-              Made with <Heart className="w-4 h-4 text-[#D33A2D] fill-[#D33A2D]" /> in Chennai
+              {t('footer.made')} <Heart className="w-4 h-4 text-[#D33A2D] fill-[#D33A2D]" /> {t('footer.inchennai')}
             </p>
           </div>
         </div>

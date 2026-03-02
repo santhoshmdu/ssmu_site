@@ -4,8 +4,10 @@ import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
 import { Textarea } from "./ui/textarea";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export function ContactSection() {
+  const { t } = useLanguage();
   return (
     <div className="py-20 md:py-32 bg-[#F7F9FB]">
       <div className="container mx-auto px-6 md:px-12">
@@ -17,10 +19,10 @@ export function ContactSection() {
           className="text-center mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-[#0F1C24] mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            Get In Touch
+            {t('contact.title')}
           </h2>
           <p className="text-lg text-gray-600" style={{ fontFamily: 'Inter, sans-serif' }}>
-            We're here to answer your questions and help you get started
+            {t('contact.subtitle')}
           </p>
         </motion.div>
 
@@ -35,7 +37,7 @@ export function ContactSection() {
           >
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-[#1E6FA9]/20">
               <h3 className="text-2xl font-bold text-[#0F1C24] mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                Contact Information
+                {t('contact.info')}
               </h3>
 
               <div className="space-y-6">
@@ -45,13 +47,13 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="font-semibold text-[#0F1C24] mb-1" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                      Phone
+                      {t('contact.phone')}
                     </p>
                     <p className="text-gray-700" style={{ fontFamily: 'Inter, sans-serif' }}>
                       +91 98765 43210
                     </p>
                     <p className="text-sm text-gray-600" style={{ fontFamily: 'Inter, sans-serif' }}>
-                      24/7 Support Available
+                      {t('contact.support')}
                     </p>
                   </div>
                 </div>
@@ -62,7 +64,7 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="font-semibold text-[#0F1C24] mb-1" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                      Email
+                      {t('contact.email')}
                     </p>
                     <p className="text-gray-700" style={{ fontFamily: 'Inter, sans-serif' }}>
                       care@ssmuhomecare.com
@@ -76,10 +78,10 @@ export function ContactSection() {
                   </div>
                   <div>
                     <p className="font-semibold text-[#0F1C24] mb-1" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                      Headquarters
+                      {t('contact.hq')}
                     </p>
                     <p className="text-gray-700" style={{ fontFamily: 'Inter, sans-serif' }}>
-                      Anna Nagar, Chennai - 600040
+                      {t('contact.address')}
                     </p>
                   </div>
                 </div>
@@ -109,43 +111,43 @@ export function ContactSection() {
           >
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-[#1E6FA9]/20">
               <h3 className="text-2xl font-bold text-[#0F1C24] mb-6" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                Request a Callback
+                {t('contact.callback')}
               </h3>
 
               <form className="space-y-6">
                 <div>
-                  <Label htmlFor="contact-name">Full Name</Label>
+                  <Label htmlFor="contact-name">{t('contact.name')}</Label>
                   <Input
                     id="contact-name"
-                    placeholder="Your name"
+                    placeholder={t('contact.name_ph')}
                     className="mt-2"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="contact-phone">Phone Number</Label>
+                  <Label htmlFor="contact-phone">{t('contact.phone_lbl')}</Label>
                   <Input
                     id="contact-phone"
                     type="tel"
-                    placeholder="+91 98765 43210"
+                    placeholder={t('contact.phone_ph')}
                     className="mt-2"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="contact-service">Service Required</Label>
+                  <Label htmlFor="contact-service">{t('contact.service')}</Label>
                   <Input
                     id="contact-service"
-                    placeholder="e.g., Elderly Care, Home Nursing"
+                    placeholder={t('contact.service_ph')}
                     className="mt-2"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="contact-message">Message</Label>
+                  <Label htmlFor="contact-message">{t('contact.message')}</Label>
                   <Textarea
                     id="contact-message"
-                    placeholder="Tell us about your requirements..."
+                    placeholder={t('contact.message_ph')}
                     className="mt-2 min-h-32"
                   />
                 </div>
@@ -158,13 +160,13 @@ export function ContactSection() {
                     type="submit"
                     className="w-full bg-gradient-to-r from-[#1E6FA9] to-[#1E6FA9]/80 hover:from-[#1E6FA9]/90 hover:to-[#1E6FA9]/70 text-white py-6 text-lg"
                   >
-                    Request Callback
+                    {t('contact.btn')}
                   </Button>
                 </motion.div>
               </form>
 
               <p className="text-sm text-gray-600 mt-4 text-center" style={{ fontFamily: 'Inter, sans-serif' }}>
-                We'll get back to you within 24 hours
+                {t('contact.footer')}
               </p>
             </div>
           </motion.div>

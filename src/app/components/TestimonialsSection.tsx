@@ -1,27 +1,29 @@
 import { motion } from "motion/react";
 import { Star, Quote } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export function TestimonialsSection() {
+  const { t } = useLanguage();
   const testimonials = [
     {
       name: "Rajesh Kumar",
-      role: "Son of Elderly Patient",
+      role: "test.r1.role",
       image: "https://images.unsplash.com/photo-1653674136728-a24982136e60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYXBweSUyMHBhdGllbnQlMjB0ZXN0aW1vbmlhbCUyMHBvcnRyYWl0fGVufDF8fHx8MTc3MjQ2MjUzMnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      text: "SSMU's care team has been a blessing for my mother's recovery. The nurses are professional, compassionate, and treat her like family. Highly recommended!",
+      text: "test.r1.text",
       rating: 5
     },
     {
       name: "Priya Sharma",
-      role: "Post-Surgery Patient",
+      role: "test.r2.role",
       image: "https://images.unsplash.com/photo-1653674136728-a24982136e60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYXBweSUyMHBhdGllbnQlMjB0ZXN0aW1vbmlhbCUyMHBvcnRyYWl0fGVufDF8fHx8MTc3MjQ2MjUzMnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      text: "After my surgery, I needed specialized care at home. SSMU provided exactly that—timely visits, proper medication management, and constant support.",
+      text: "test.r2.text",
       rating: 5
     },
     {
       name: "Arun Menon",
-      role: "Family Caregiver",
+      role: "test.r3.role",
       image: "https://images.unsplash.com/photo-1653674136728-a24982136e60?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxoYXBweSUyMHBhdGllbnQlMjB0ZXN0aW1vbmlhbCUyMHBvcnRyYWl0fGVufDF8fHx8MTc3MjQ2MjUzMnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral",
-      text: "The physiotherapy sessions at home have been incredibly effective. My father can now walk independently again. Thank you, SSMU team!",
+      text: "test.r3.text",
       rating: 5
     }
   ];
@@ -29,7 +31,7 @@ export function TestimonialsSection() {
   return (
     <div className="relative py-20 md:py-32 overflow-hidden">
       {/* Background Image */}
-      <div 
+      <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
           backgroundImage: `url(https://images.unsplash.com/photo-1762955911769-d652ceaa94bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxlbGRlcmx5JTIwd29tYW4lMjBwaHlzaWNhbCUyMHRoZXJhcHl8ZW58MXx8fHwxNzcyNDYyNTI3fDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral)`,
@@ -48,10 +50,10 @@ export function TestimonialsSection() {
           className="text-center mb-12"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            What Families Say
+            {t('test.title')}
           </h2>
           <p className="text-lg text-white/80" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Real experiences from real families we've served
+            {t('test.subtitle')}
           </p>
         </motion.div>
 
@@ -82,14 +84,14 @@ export function TestimonialsSection() {
 
                 {/* Testimonial Text */}
                 <p className="text-gray-700 mb-6 italic" style={{ fontFamily: 'Inter, sans-serif' }}>
-                  "{testimonial.text}"
+                  "{t(testimonial.text)}"
                 </p>
 
                 {/* Profile */}
                 <div className="flex items-center gap-4 pt-4 border-t border-gray-200">
                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#1E6FA9] to-[#1E6FA9]/70 overflow-hidden">
-                    <img 
-                      src={testimonial.image} 
+                    <img
+                      src={testimonial.image}
                       alt={testimonial.name}
                       className="w-full h-full object-cover"
                     />
@@ -99,7 +101,7 @@ export function TestimonialsSection() {
                       {testimonial.name}
                     </p>
                     <p className="text-sm text-gray-600" style={{ fontFamily: 'Inter, sans-serif' }}>
-                      {testimonial.role}
+                      {t(testimonial.role)}
                     </p>
                   </div>
                 </div>

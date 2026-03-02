@@ -1,30 +1,32 @@
 import { motion } from "motion/react";
 import { Calendar, ClipboardCheck, UserCheck, Activity, ArrowRight } from "lucide-react";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export function HowItWorks() {
+  const { t } = useLanguage();
   const steps = [
     {
       number: "01",
-      title: "Book Online",
-      description: "Choose your service and schedule through our easy booking system",
+      title: "hiw.s1.title",
+      description: "hiw.s1.desc",
       icon: Calendar
     },
     {
       number: "02",
-      title: "Care Assessment",
-      description: "Our team evaluates your needs and creates a personalized care plan",
+      title: "hiw.s2.title",
+      description: "hiw.s2.desc",
       icon: ClipboardCheck
     },
     {
       number: "03",
-      title: "Nurse Assigned",
-      description: "Meet your dedicated, verified healthcare professional",
+      title: "hiw.s3.title",
+      description: "hiw.s3.desc",
       icon: UserCheck
     },
     {
       number: "04",
-      title: "Ongoing Monitoring",
-      description: "24/7 support with regular health updates and family communication",
+      title: "hiw.s4.title",
+      description: "hiw.s4.desc",
       icon: Activity
     }
   ];
@@ -40,10 +42,10 @@ export function HowItWorks() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-[#0F1C24] mb-4" style={{ fontFamily: 'Poppins, sans-serif' }}>
-            How It Works
+            {t('hiw.title')}
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto" style={{ fontFamily: 'Inter, sans-serif' }}>
-            Your journey to quality home healthcare in four simple steps
+            {t('hiw.subtitle')}
           </p>
         </motion.div>
 
@@ -73,11 +75,11 @@ export function HowItWorks() {
 
                   {/* Content */}
                   <h3 className="text-xl font-bold text-[#0F1C24] mb-3 text-center" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                    {step.title}
+                    {t(step.title)}
                   </h3>
 
                   <p className="text-gray-600 text-center text-sm" style={{ fontFamily: 'Inter, sans-serif' }}>
-                    {step.description}
+                    {t(step.description)}
                   </p>
                 </div>
 

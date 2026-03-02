@@ -1,13 +1,15 @@
 import { motion } from "motion/react";
 import { Phone } from "lucide-react";
 import { Button } from "./ui/button";
+import { useLanguage } from "../contexts/LanguageContext";
 
 export function EmergencyStrip() {
+  const { t } = useLanguage();
   return (
     <div className="relative py-12 overflow-hidden">
       {/* Red Gradient Background */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#D33A2D] to-[#D33A2D]/80"></div>
-      
+
       {/* Animated Pattern */}
       <motion.div
         className="absolute inset-0 opacity-10"
@@ -28,10 +30,10 @@ export function EmergencyStrip() {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
             <h3 className="text-2xl md:text-3xl font-bold text-white mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
-              Need Immediate Assistance?
+              {t('emerg.title')}
             </h3>
             <p className="text-white/90" style={{ fontFamily: 'Inter, sans-serif' }}>
-              Our emergency care team is available 24/7
+              {t('emerg.subtitle')}
             </p>
           </div>
 
@@ -39,24 +41,24 @@ export function EmergencyStrip() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <Button 
+            <Button
               size="lg"
               className="bg-white text-[#D33A2D] hover:bg-white/90 px-10 py-6 text-xl font-bold relative overflow-hidden"
             >
               <span className="relative z-10 flex items-center gap-3">
                 <Phone className="w-6 h-6" />
-                Call 24/7 Support
+                {t('emerg.btn')}
               </span>
-              
+
               {/* Pulse Animation */}
               <motion.div
                 className="absolute inset-0 bg-[#D33A2D]/20 rounded-lg"
                 initial={{ scale: 1, opacity: 1 }}
-                animate={{ 
+                animate={{
                   scale: [1, 1.5, 1.5],
                   opacity: [0.5, 0, 0]
                 }}
-                transition={{ 
+                transition={{
                   duration: 2,
                   repeat: Infinity,
                   ease: "easeOut"
@@ -65,11 +67,11 @@ export function EmergencyStrip() {
               <motion.div
                 className="absolute inset-0 bg-[#D33A2D]/20 rounded-lg"
                 initial={{ scale: 1, opacity: 1 }}
-                animate={{ 
+                animate={{
                   scale: [1, 1.5, 1.5],
                   opacity: [0.5, 0, 0]
                 }}
-                transition={{ 
+                transition={{
                   duration: 2,
                   repeat: Infinity,
                   ease: "easeOut",
