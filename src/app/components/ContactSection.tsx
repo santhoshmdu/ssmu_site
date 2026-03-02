@@ -86,17 +86,17 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Chennai Map Illustration */}
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-[#1E6FA9]/20">
-              <div className="w-full h-64 bg-gradient-to-br from-[#1E6FA9]/10 to-[#C6863B]/10 rounded-xl flex items-center justify-center">
-                <svg viewBox="0 0 200 200" className="w-48 h-48 text-[#1E6FA9] opacity-30">
-                  <circle cx="100" cy="100" r="5" fill="currentColor" />
-                  <circle cx="100" cy="100" r="30" fill="none" stroke="currentColor" strokeWidth="2" />
-                  <circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="5,5" />
-                  <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3,3" />
-                  <MapPin className="w-8 h-8" x="90" y="75" fill="currentColor" />
-                </svg>
-              </div>
+            {/* Chennai Map Embed */}
+            <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-2 border border-[#1E6FA9]/20 shadow-sm overflow-hidden h-64 md:h-[18rem]">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15545.655827361543!2d80.1983086!3d13.0841961!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52641fcdc2ba39%3A0xc665fd2ba3bdcd05!2sAnna%20Nagar%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1711111111111!5m2!1sen!2sin"
+                width="100%"
+                height="100%"
+                style={{ border: 0, borderRadius: '0.75rem' }}
+                allowFullScreen={true}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
             </div>
           </motion.div>
 
@@ -115,37 +115,37 @@ export function ContactSection() {
               <form className="space-y-6">
                 <div>
                   <Label htmlFor="contact-name">Full Name</Label>
-                  <Input 
-                    id="contact-name" 
-                    placeholder="Your name" 
+                  <Input
+                    id="contact-name"
+                    placeholder="Your name"
                     className="mt-2"
                   />
                 </div>
 
                 <div>
                   <Label htmlFor="contact-phone">Phone Number</Label>
-                  <Input 
-                    id="contact-phone" 
+                  <Input
+                    id="contact-phone"
                     type="tel"
-                    placeholder="+91 98765 43210" 
+                    placeholder="+91 98765 43210"
                     className="mt-2"
                   />
                 </div>
 
                 <div>
                   <Label htmlFor="contact-service">Service Required</Label>
-                  <Input 
-                    id="contact-service" 
-                    placeholder="e.g., Elderly Care, Home Nursing" 
+                  <Input
+                    id="contact-service"
+                    placeholder="e.g., Elderly Care, Home Nursing"
                     className="mt-2"
                   />
                 </div>
 
                 <div>
                   <Label htmlFor="contact-message">Message</Label>
-                  <Textarea 
-                    id="contact-message" 
-                    placeholder="Tell us about your requirements..." 
+                  <Textarea
+                    id="contact-message"
+                    placeholder="Tell us about your requirements..."
                     className="mt-2 min-h-32"
                   />
                 </div>
@@ -154,7 +154,7 @@ export function ContactSection() {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  <Button 
+                  <Button
                     type="submit"
                     className="w-full bg-gradient-to-r from-[#1E6FA9] to-[#1E6FA9]/80 hover:from-[#1E6FA9]/90 hover:to-[#1E6FA9]/70 text-white py-6 text-lg"
                   >

@@ -48,9 +48,6 @@ export function HowItWorks() {
         </motion.div>
 
         <div className="relative">
-          {/* Connecting Line */}
-          <div className="hidden md:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-[#1E6FA9]/20 via-[#1E6FA9] to-[#1E6FA9]/20 transform -translate-y-1/2" />
-          
           <div className="grid md:grid-cols-4 gap-8 relative z-10">
             {steps.map((step, index) => (
               <motion.div
@@ -60,17 +57,17 @@ export function HowItWorks() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 whileHover={{ y: -10 }}
-                className="relative"
+                className="relative h-full"
               >
                 {/* Glass Card */}
-                <div className="bg-white/60 backdrop-blur-md border border-[#1E6FA9]/20 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300">
+                <div className="bg-white/60 backdrop-blur-md border border-[#1E6FA9]/20 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col items-center">
                   {/* Number Badge */}
                   <div className="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-br from-[#D33A2D] to-[#D33A2D]/70 rounded-full flex items-center justify-center text-white font-bold shadow-lg">
                     {step.number}
                   </div>
 
                   {/* Icon */}
-                  <div className="w-16 h-16 bg-gradient-to-br from-[#1E6FA9] to-[#1E6FA9]/70 rounded-xl flex items-center justify-center mb-4 mx-auto">
+                  <div className="w-16 h-16 bg-gradient-to-br from-[#1E6FA9] to-[#1E6FA9]/70 rounded-xl flex items-center justify-center mb-4">
                     <step.icon className="w-8 h-8 text-white" />
                   </div>
 
@@ -78,19 +75,20 @@ export function HowItWorks() {
                   <h3 className="text-xl font-bold text-[#0F1C24] mb-3 text-center" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     {step.title}
                   </h3>
-                  
+
                   <p className="text-gray-600 text-center text-sm" style={{ fontFamily: 'Inter, sans-serif' }}>
                     {step.description}
                   </p>
                 </div>
 
-                {/* Arrow for desktop */}
+                {/* Arrow & Connecting Line for desktop */}
                 {index < steps.length - 1 && (
-                  <div className="hidden md:block absolute top-1/2 -right-4 transform -translate-y-1/2 translate-x-1/2 z-20">
+                  <div className="hidden md:flex absolute top-1/2 -right-8 w-8 transform -translate-y-1/2 z-20 items-center justify-center">
+                    <div className="absolute w-full h-0.5 bg-gradient-to-r from-[#1E6FA9]/30 to-[#1E6FA9]/30" />
                     <motion.div
-                      animate={{ x: [0, 5, 0] }}
+                      animate={{ x: [0, 4, 0] }}
                       transition={{ duration: 1.5, repeat: Infinity }}
-                      className="text-[#1E6FA9]"
+                      className="text-[#1E6FA9] z-10 bg-[#F7F9FB] rounded-full px-1"
                     >
                       →
                     </motion.div>

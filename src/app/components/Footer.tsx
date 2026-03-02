@@ -1,18 +1,20 @@
 import { Heart, Mail, Phone, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
 
+import ssmuLogo from "../../ssmu.png";
+
 export function Footer() {
   return (
-    <footer className="bg-gradient-to-b from-[#0F1C24] to-[#1E6FA9]/20">
+    <footer className="bg-gradient-to-b from-[#0F1C24] to-[#0A1319]">
       {/* Main Footer */}
       <div className="container mx-auto px-6 md:px-12 py-16">
         <div className="grid md:grid-cols-4 gap-12">
           {/* Logo & Tagline */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <img 
-                src="figma:asset/03fc1cdaa96909c837beef458bd762f356286499.png" 
+              <img
+                src={ssmuLogo}
                 alt="SSMU Home Care"
-                className="h-16 brightness-200"
+                className="h-16 brightness-200 object-contain"
               />
             </div>
             <p className="text-[#9DA3A6] mb-6" style={{ fontFamily: 'Inter, sans-serif' }}>
